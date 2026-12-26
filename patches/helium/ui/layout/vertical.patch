@@ -13,7 +13,8 @@
      case LayoutConstant::kTabstripToolbarOverlap:
 @@ -192,17 +194,20 @@ int GetLayoutConstant(LayoutConstant con
      case LayoutConstant::kVerticalTabCornerRadius:
-       return 8;
+-      return 8;
++      return 14;
      case LayoutConstant::kVerticalTabHeight:
 -      return 30;
 +      // Spacious density matches the height of horizontal tabs.

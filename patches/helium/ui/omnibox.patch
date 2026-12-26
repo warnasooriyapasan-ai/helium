@@ -17,7 +17,7 @@
      : contents_(contents), forward_mouse_events_(forward_mouse_events) {
 -  const int corner_radius = views::LayoutProvider::Get()->GetCornerRadiusMetric(
 -      ChromeShapeContextTokens::kOmniboxExpandedRadius);
-+  const int corner_radius = 12;
++  const int corner_radius = 16;
    auto* webui_content = GetOmniboxPopupWebUIBaseContent();
    // When the page paints the popup's shadow, this frame must not paint a
    // background, rounded corners or a shadow: the renderer draws all of them,

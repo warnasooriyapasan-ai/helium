@@ -66,12 +66,12 @@
  
  int TabStyle::GetTopCornerRadius() const {
 -  return 10;
-+  return 8;
++  return 16;
  }
  
  int TabStyle::GetBottomCornerRadius() const {
 -  return 12;
-+  return 8;
++  return 16;
  }
  
  int TabStyle::GetBottomExtensionWidth() const {

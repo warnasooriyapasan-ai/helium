@@ -17,8 +17,8 @@
    }
 -  return gfx::RoundedCornersF(GetPreferredSize().height() / 2);
 +
-+  // location bar rounding is 8px and padding is 2px, so inner rounding is 6px
-+  return gfx::RoundedCornersF(6.0f);
++  // Pill location bar uses pill-rounded inner bubbles.
++  return gfx::RoundedCornersF(GetPreferredSize().height() / 2);
  }
  
  void IconLabelBubbleView::SetCornerRadii(const gfx::RoundedCornersF& radii) {
@@ -92,9 +92,9 @@
      views::FocusRing::Get(this)->SetOutsetFocusRingDisabled(true);
 -    views::InstallPillHighlightPathGenerator(this);
 +
-+    // Same radius as the location bar.
-+    views::InstallRoundRectHighlightPathGenerator(
-+        this, gfx::Insets(), GetBorderRadius());
++    // Pill highlight path matches the pill-rounded location bar.
++    views::InstallPillHighlightPathGenerator(
++        this);
  
  #if BUILDFLAG(OS_LEVEL_GEOLOCATION_PERMISSION_SUPPORTED)
      if (features::IsOsLevelGeolocationPermissionSupportEnabled()) {
@@ -125,15 +125,6 @@
    const page_actions::PageActionViewParams page_action_params{
        .icon_size =
            GetLayoutConstant(LayoutConstant::kLocationBarTrailingIconSize),
-@@ -576,7 +601,7 @@ int LocationBarView::GetBorderRadius() c
- // static
- int LocationBarView::ComputeBorderRadius(gfx::Size size) {
-   return ChromeLayoutProvider::Get()->GetCornerRadiusMetric(
--      views::Emphasis::kMaximum, size);
-+      views::Emphasis::kHigh, size);
- }
- 
- // static
 @@ -1504,7 +1529,7 @@ int LocationBarView::GetMinimumTrailingW
  }
  
